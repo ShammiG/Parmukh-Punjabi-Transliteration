@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indic Transliteration GUI</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Load PramukhIME Core Engine and Language Dictionary -->
+    <script src="pramukhime.js"></script>
+    <script src="pramukhindic.js"></script>
+</head>
+<body>
+
+<div class="page-wrapper">
+    
+    <!-- LEFT SIDE: Main App -->
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1>Indic Type</h1>
+                <button id="themeToggleBtn" class="icon-btn">🌙 Dark Mode</button>
+                <button id="toggleVirtualKb" class="icon-btn">⌨️ Toggle Keyboard</button>
+            </div>
+            <div class="header-right">
+                <span class="typing-label">Language:</span>
+                <select id="languageSelect" class="lang-dropdown">
+                    <option value="punjabi">Punjabi</option>
+                    <option value="assamese">Assamese</option>
+                    <option value="bengali">Bengali</option>
+                    <option value="bodo">Bodo</option>
+                    <option value="dogri">Dogri</option>
+                    <option value="gujarati">Gujarati</option>
+                    <option value="hindi">Hindi</option>
+                    <option value="kannada">Kannada</option>
+                    <option value="kashmiri">Kashmiri</option>
+                    <option value="konkani">Konkani</option>
+                    <option value="maithili">Maithili</option>
+                    <option value="malayalam">Malayalam</option>
+                    <option value="manipuri">Manipuri</option>
+                    <option value="marathi">Marathi</option>
+                    <option value="marathimodi">Marathi (Modi)</option>
+                    <option value="meitei">Meitei</option>
+                    <option value="nepali">Nepali</option>
+                    <option value="odia">Odia</option>
+                    <option value="sanskrit">Sanskrit</option>
+                    <option value="santali">Santali</option>
+                    <option value="sindhi">Sindhi</option>
+                    <option value="sora">Sora</option>
+                    <option value="tamil">Tamil</option>
+                    <option value="telugu">Telugu</option>
+                    <option value="english">English</option>
+                    <option value="readableenglish">Readable English</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Settings Toolbar -->
+        <div class="toolbar">
+            <div class="radio-modes">
+                <label class="radio-label"><input type="radio" name="typingMode" value="character"> Character</label>
+                <label class="radio-label"><input type="radio" name="typingMode" value="word" checked> Word</label>
+                <label class="radio-label"><input type="radio" name="typingMode" value="passage"> Passage</label>
+            </div>
+            <div class="status-buttons">
+                <button id="modeToggleBtn" class="status-btn active-status">Mode: Punjabi</button>
+                <button id="numberToggleBtn" class="status-btn neutral-status">Numbers: English</button>
+            </div>
+        </div>
+
+        <!-- Editor Section -->
+        <div class="editor-card">
+            <!-- NEW: Top Quick Bar for Numbers and Matras -->
+            <div id="topQuickBar" class="top-quick-bar hidden"></div>
+            
+            <textarea id="textInput" placeholder="Start typing..."></textarea>
+            <div class="editor-footer">
+                <button id="updateTextBtn" class="action-btn primary-btn">Update Transliteration</button>
+                <div class="counter" id="counterDisplay">Words: 0 | Chars: 0</div>
+            </div>
+        </div>
+
+        <!-- Actions Section -->
+        <div class="bottom-actions">
+            <div class="left-actions">
+                <button id="copyBtn" class="action-btn secondary-btn">📋 Copy</button>
+                <button id="printBtn" class="action-btn secondary-btn">🖨️ Print</button>
+                <button id="downloadTxtBtn" class="action-btn secondary-btn">📄 .txt</button>
+                <button id="downloadDocxBtn" class="action-btn secondary-btn">📝 .docx</button>
+            </div>
+            <button id="clearBtn" class="action-btn danger-btn">🗑️ Clear</button>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE: Virtual Keyboard Panel -->
+    <div id="keyboardPanel" class="keyboard-panel hidden">
+        <div class="keyboard-header">
+            <h3>Virtual Keyboard</h3>
+            <button id="closeKbBtn" class="icon-btn">✖</button>
+        </div>
+        <!-- This is where the JS will inject the keys -->
+        <div id="virtualKeyboard" class="virtual-keyboard"></div>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
